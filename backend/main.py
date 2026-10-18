@@ -50,7 +50,14 @@ def _billing_status():
     try:
         paid_until = datetime.datetime.strptime(raw, "%Y-%m-%d").date()
     except ValueError:
-        return {"state": "ok", "message": "", "paid_until": None}
+        return {
+            "state": "locked",
+            "paid_until": raw,
+            "message": (
+                "Reporta is temporarily unavailable (configuration issue). "
+                "Please contact your administrator."
+            ),
+        }
 
     if today <= paid_until:
         return {"state": "ok", "message": "", "paid_until": raw}
